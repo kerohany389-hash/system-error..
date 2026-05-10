@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Error</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#00ff66;
+    font-family:monospace;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-size:22px;
+}
+
+#text{
+    text-align:center;
+    animation:flicker 0.08s infinite;
+}
+
+@keyframes flicker{
+    0%{opacity:1;}
+    50%{opacity:0.85;}
+    100%{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="text">
+    SYSTEM BREACH DETECTED...<br><br>
+    SCANNING DEVICE...<br><br>
+    DO NOT EXIT
+</div>
+
+<script>
+if (navigator.vibrate) {
+    navigator.vibrate([300,100,300,100,500]);
+}
+
+setTimeout(()=>{
+    document.getElementById("text").innerHTML =
+    "ERROR 0x9F32<br><br>DEVICE LOCKED";
+},5000);
+</script>
+
+</body>
+</html>
